@@ -1,0 +1,133 @@
+// this function the system will call it when the user touch the screen
+override fun onTouchEvent(event: MotionEvent?): Boolean {
+
+    val touchX = event?.x
+    val touchY = event?.y
+
+    when(event?.action){
+        // This event occurs when the user touches the screen for the first time (presses down).
+        MotionEvent.ACTION_DOWN ->{
+            drawPath.color = color
+            drawPath.brushThickness = brushSize.toFloat()
+            // Note : the color and brushSize is perviously declared from the setting
+
+            // Clears all the previous lines in the Path
+            // After this, the Path is empty and ready for a new line to be drawn
+            drawPath.path.reset()
+
+            // Moves the "starting point" of the path to the touched coordinates (x, y)
+            // It does NOT draw anything, it just positions the "pen" at that spot
+            drawPath.path.moveTo(touchX!!,touchY!!)
+
+            // if eraser mode is OFF, start storing points
+            if (!showEraserCircle) {
+                xpoints.add(touchX)
+                ypoints.add(touchY)
+            }
+        }
+
+        // this event is fired when the user move his finger on the screen
+        // and it is continually fired while the user move his finger on the screen
+        MotionEvent.ACTION_MOVE->{
+            // Draws a straight line from the last point (previous touch position)
+            // to the new coordinates (touchX, touchY)
+
+            if (showEraserCircle) {
+                eraserX = touchX!!
+                eraserY = touchY!!
+
+                // call the eraser checking function
+                eraserChecking(eraserX,eraserY)
+
+                invalidate() // redraw the circle
+            } else {
+                xpoints.add(touchX!!)
+                ypoints.add(touchY!!)
+
+                drawPath.path.lineTo(touchX!!,touchY!!)
+            }
+        }
+
+        //this event will fired when the user pick up his finger from the screen
+        MotionEvent.ACTION_UP->{
+            if (!showEraserCircle) {
+                drawPath.xPoints = xpoints.toMutableList()
+                drawPath.yPoints = ypoints.toMutableList()
+                paths.add(drawPath)
+
+                // Create a new FingerPath to be ready for the next stroke
+                drawPath = FingerPath(color,brushSize)
+
+                xpoints.clear()
+                ypoints.clear()
+            }
+        }
+        else -> return false
+    }
+
+    // Tells Android that the View needs to be redrawn
+    // It will call onDraw() again automatically
+    // Useful after updating the path or making changes so they appear on the screen
+    invalidate()
+    return true
+}
+
+--------------------------------
+
+
+// تعديل الـ onTouchEvent للأجزاء المتعلقة بالـ erase فقط
+
+MotionEvent.ACTION_DOWN -> {
+    drawPath.color = color
+    drawPath.brushThickness = brushSize.toFloat()
+    drawPath.path.reset()
+    drawPath.path.moveTo(touchX!!, touchY!!)
+
+    if (!showEraserCircle) {
+        xpoints.add(touchX)
+        ypoints.add(touchY)
+    }
+}
+
+MotionEvent.ACTION_MOVE -> {
+    if (showEraserCircle) {
+        eraserX = touchX!!
+        eraserY = touchY!!
+        eraserChecking(eraserX, eraserY)
+    } else {
+        drawPath.path.lineTo(touchX!!, touchY!!)
+        xpoints.add(touchX)
+        ypoints.add(touchY)
+    }
+}
+
+MotionEvent.ACTION_UP -> {
+    if (!showEraserCircle) {
+        drawPath.xPoints = xpoints.toMutableList()
+        drawPath.yPoints = ypoints.toMutableList()
+        paths.add(drawPath)
+
+        xpoints.clear()
+        ypoints.clear()
+        drawPath = FingerPath(color, brushSize)
+    }
+}
+
+// تعديل دالة eraserChecking لتكون أكثر دقة
+private fun eraserChecking(x: Float, y: Float) {
+    val threshold = eraserRadius
+    val iterator = paths.listIterator()
+    while (iterator.hasNext()) {
+        val path = iterator.next()
+        for (i in path.xPoints.indices) {
+            val px = path.xPoints[i]
+            val py = path.yPoints[i]
+            val distance = hypot((x - px).toDouble(), (y - py).toDouble())
+            if (distance <= threshold) {
+                iterator.remove()
+                break
+            }
+        }
+    }
+    invalidate()
+}

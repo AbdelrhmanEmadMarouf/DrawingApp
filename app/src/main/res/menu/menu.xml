@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+    <item
+        android:id="@+id/exit_Item"
+        android:title="Exit"
+        android:icon="@drawable/exit_icon"
+        app:showAsAction="always"
+        app:actionLayout="@layout/exit_layout"
+        android:orderInCategory="1" />
+
+    <item
+        android:id="@+id/save_Item"
+        android:title="Save"
+        android:icon="@drawable/save_icon"
+        app:showAsAction="always"
+        app:actionLayout="@layout/save_layout"
+        android:orderInCategory="2" />
+
+
+
+    <item
+        android:id="@+id/background_Item"
+        android:title="Background"
+        android:icon="@drawable/board"
+        app:showAsAction="always"
+        app:actionLayout="@layout/background_color"
+        android:orderInCategory="3"
+        />
+
+    <item
+        android:id="@+id/left_item"
+        android:title="Item"
+        android:icon="@drawable/left_arrow"
+        app:actionLayout="@layout/undo_layout"
+        app:showAsAction="always"
+        android:orderInCategory="4" />
+
+    <item
+        android:id="@+id/right_item"
+        android:title="Undo"
+        android:icon="@drawable/right_arrow"
+        app:actionLayout="@layout/redo_layout"
+        app:showAsAction="always"
+        android:orderInCategory="5"
+        />
+
+    <item
+        android:id="@+id/pen_color_Item"
+        android:title="Item"
+        android:icon="@drawable/color_item"
+        app:showAsAction="always"
+        app:actionLayout="@layout/pen_color_layout"
+        android:orderInCategory="6" />
+
+
+
+    <item
+        android:id="@+id/Clear_Item"
+        android:title="Clear"
+        android:icon="@drawable/clear_icon"
+        app:showAsAction="always"
+        app:actionLayout="@layout/clear_layout"
+        android:orderInCategory="7" />
+
+    <item
+        android:id="@+id/Eraser_Item"
+        android:title="Eraser Size"
+        android:icon="@drawable/eraser"
+        app:showAsAction="always"
+        app:actionLayout="@layout/eraser_layout"
+        android:orderInCategory="8" />
+
+    <item
+        android:id="@+id/size_item"
+        android:title="Brush Size"
+        android:icon="@drawable/brush_icon"
+        app:actionLayout="@layout/size_layout"
+        app:showAsAction="always"
+        android:orderInCategory="9" />
+
+
+    <item
+        android:id="@+id/Pen_Item"
+        android:title="Pen"
+        android:icon="@drawable/pen_icon"
+        app:showAsAction="always"
+        app:actionLayout="@layout/pen_layout"
+        android:orderInCategory="10" />
+
+
+
+
+
+
+
+
+</menu>
